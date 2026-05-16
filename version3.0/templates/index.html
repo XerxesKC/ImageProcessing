@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>综合图像处理系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100">
+    <main class="mx-auto flex min-h-screen w-full max-w-7xl flex-col gap-5 px-4 py-5 lg:px-6">
+      <header class="flex flex-col gap-4 border-b border-slate-800 pb-5 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-widest text-emerald-300">Image Processing Lab</p>
+          <h1 class="mt-2 text-3xl font-semibold text-white md:text-4xl">综合图像处理系统</h1>
+          <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-300">
+            上传图像后选择处理方法，调节参数，系统会同屏展示原图与处理结果，并提供处理说明和下载。
+          </p>
+        </div>
+        <div id="status" class="status-pill" role="status">等待上传图像</div>
+      </header>
+
+      <section class="grid flex-1 gap-5 xl:grid-cols-[380px_1fr]">
+        <aside class="control-panel">
+          <div class="panel-section">
+            <label class="control-label" for="imageInput">上传图像</label>
+            <label class="upload-box" for="imageInput">
+              <span class="upload-icon" aria-hidden="true"><i data-lucide="upload-cloud"></i></span>
+              <span class="font-medium text-white">选择 PNG、JPG 或 BMP 文件</span>
+              <span id="fileName" class="text-sm text-slate-400">尚未选择文件</span>
+            </label>
+            <input id="imageInput" class="sr-only" type="file" accept="image/png,image/jpeg,image/bmp" />
+          </div>
+
+          <div class="panel-section">
+            <label class="control-label" for="methodSelect">处理方法</label>
+            <select id="methodSelect" class="select-input"></select>
+          </div>
+
+          <div id="paramsPanel" class="panel-section"></div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button id="processButton" class="primary-button" type="button">
+              <i data-lucide="sparkles"></i>
+              <span>处理图像</span>
+            </button>
+            <button id="downloadButton" class="secondary-button" type="button" disabled>
+              <i data-lucide="download"></i>
+              <span>下载结果</span>
+            </button>
+          </div>
+
+          <div class="method-card">
+            <div class="flex items-center gap-2 text-emerald-300">
+              <i data-lucide="info"></i>
+              <h2 id="methodTitle" class="text-base font-semibold">方法说明</h2>
+            </div>
+            <p id="methodDescription" class="mt-3 text-sm leading-6 text-slate-300">选择一种处理方法后，这里会显示其基本作用。</p>
+          </div>
+        </aside>
+
+        <section class="preview-grid">
+          <article class="preview-panel">
+            <div class="preview-header">
+              <div>
+                <p class="preview-kicker">Original</p>
+                <h2>原始图像</h2>
+              </div>
+              <i data-lucide="image"></i>
+            </div>
+            <div class="image-stage">
+              <img id="originalPreview" alt="原始图像预览" />
+              <div id="originalEmpty" class="empty-state">上传图像后显示原图</div>
+            </div>
+          </article>
+
+          <article class="preview-panel">
+            <div class="preview-header">
+              <div>
+                <p class="preview-kicker">Processed</p>
+                <h2>处理后图像</h2>
+              </div>
+              <i data-lucide="scan-search"></i>
+            </div>
+            <div class="image-stage">
+              <img id="processedPreview" alt="处理后图像预览" />
+              <div id="processedEmpty" class="empty-state">处理后显示结果</div>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

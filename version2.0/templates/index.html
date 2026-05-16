@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>综合图像处理系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Image Processing Lab</p>
+        <h1>综合图像处理系统</h1>
+      </div>
+      <div class="top-actions">
+        <label class="upload-button" for="imageInput">
+          <span aria-hidden="true">↑</span>
+          上传图像
+        </label>
+        <input id="imageInput" type="file" accept="image/*">
+        <a id="downloadButton" class="download-button disabled" href="#" aria-disabled="true">下载结果</a>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <aside class="control-panel">
+        <section class="panel-section">
+          <div class="section-heading">
+            <span>1</span>
+            <h2>处理类别</h2>
+          </div>
+          <div id="categoryTabs" class="segmented"></div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-heading">
+            <span>2</span>
+            <h2>算法方法</h2>
+          </div>
+          <select id="methodSelect" class="field"></select>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-heading">
+            <span>3</span>
+            <h2>参数调节</h2>
+          </div>
+          <div id="paramsPanel" class="params-panel"></div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-heading">
+            <span>4</span>
+            <h2>方法说明</h2>
+          </div>
+          <article id="methodDescription" class="method-description"></article>
+        </section>
+
+        <button id="processButton" class="process-button" disabled>应用处理</button>
+        <p id="statusText" class="status-text">请先上传一张图像。</p>
+      </aside>
+
+      <section class="workspace">
+        <div class="image-grid">
+          <article class="image-card">
+            <div class="image-card-header">
+              <div>
+                <p class="eyebrow">Original</p>
+                <h2>原始图像</h2>
+              </div>
+              <span id="sourceMeta" class="meta-pill">未上传</span>
+            </div>
+            <div class="image-stage">
+              <img id="sourceImage" alt="原始图像预览">
+              <p id="sourceEmpty" class="empty-state">上传图像后将在这里显示原图</p>
+            </div>
+          </article>
+
+          <article class="image-card">
+            <div class="image-card-header">
+              <div>
+                <p class="eyebrow">Result</p>
+                <h2>处理后图像</h2>
+              </div>
+              <span id="resultMeta" class="meta-pill">等待处理</span>
+            </div>
+            <div class="image-stage">
+              <img id="resultImage" alt="处理后图像预览">
+              <p id="resultEmpty" class="empty-state">选择方法并应用处理后显示结果</p>
+            </div>
+          </article>
+        </div>
+
+        <section class="result-summary">
+          <div>
+            <p class="eyebrow">Current Method</p>
+            <h2 id="summaryTitle">尚未处理</h2>
+          </div>
+          <p id="summaryText">结果区域会显示处理方法、显示模式和关键参数，便于对比不同算法效果。</p>
+        </section>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

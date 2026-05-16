@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>综合图像处理工具</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="toolbar" aria-label="图像处理控制区">
+        <div class="brand">
+          <h1>综合图像处理工具</h1>
+          <p>上传图像，选择算法，调节参数，并同屏比较处理效果。</p>
+        </div>
+
+        <label class="upload-box">
+          <span>选择图像</span>
+          <input id="fileInput" type="file" accept="image/*" />
+        </label>
+
+        <div class="control-grid">
+          <label>
+            处理类别
+            <select id="categorySelect"></select>
+          </label>
+          <label>
+            处理方法
+            <select id="methodSelect"></select>
+          </label>
+        </div>
+
+        <div id="parameters" class="parameters"></div>
+
+        <div class="actions">
+          <button id="resetButton" type="button">重置参数</button>
+          <button id="downloadButton" type="button" disabled>下载处理图像</button>
+        </div>
+
+        <article class="method-note">
+          <h2 id="methodTitle">等待上传</h2>
+          <p id="methodDescription">请选择一张图像开始处理。</p>
+        </article>
+      </section>
+
+      <section class="preview-grid" aria-label="图像展示区">
+        <figure>
+          <figcaption>原始图像</figcaption>
+          <canvas id="originalCanvas"></canvas>
+        </figure>
+        <figure>
+          <figcaption>处理后图像</figcaption>
+          <canvas id="processedCanvas"></canvas>
+        </figure>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

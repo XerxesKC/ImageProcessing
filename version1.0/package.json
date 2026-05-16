@@ -1,0 +1,10 @@
+{
+  "name": "image-processing-tool",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/imageProcessing.test.js",
+    "start": "python -m http.server 8765"
+  }
+}
